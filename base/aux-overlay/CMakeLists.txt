@@ -28,13 +28,15 @@ if(NOT WIN32)
     COMMAND "${CMAKE_COMMAND}" -E create_symlink "../lib/llvm/bin/amdlld" "${CMAKE_CURRENT_BINARY_DIR}/bin/amdlld"
     COMMAND "${CMAKE_COMMAND}" -E create_symlink "../lib/llvm/bin/offload-arch" "${CMAKE_CURRENT_BINARY_DIR}/bin/offload-arch"
   )
+  # bin/ is a real directory; llvm and amdgcn are symlinks to directories.
+  # install(FILES) can't take directory arguments, so handle these separately.
+  install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin/" DESTINATION bin USE_SOURCE_PERMISSIONS)
   install(FILES
-    "${CMAKE_CURRENT_BINARY_DIR}/bin"
     "${CMAKE_CURRENT_BINARY_DIR}/llvm"
     "${CMAKE_CURRENT_BINARY_DIR}/amdgcn"
     DESTINATION .
   )
-  install(FILES
+  install(PROGRAMS
     "${CMAKE_CURRENT_BINARY_DIR}/bin/amdclang"
     "${CMAKE_CURRENT_BINARY_DIR}/bin/amdflang"
     "${CMAKE_CURRENT_BINARY_DIR}/bin/amdclang++"
